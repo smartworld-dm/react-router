@@ -19,7 +19,7 @@
   "main": "index.js",
   "module": "es/index.js",
   "scripts": {
-    "build": "node ./tools/build.js",
+    "build": "node init && node ./tools/build.js",
     "prepublishOnly": "node ./tools/build.js",
     "watch": "babel ./modules -d . --ignore __tests__ --watch",
     "clean": "git clean -fdX .",

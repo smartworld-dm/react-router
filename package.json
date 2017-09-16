@@ -2,9 +2,9 @@
   "private": true,
   "name": "react-router-packages",
   "scripts": {
-    "build": "lerna run build --stream",
+    "build": "node init && lerna run build --stream",
     "clean": "lerna run clean",
-    "start": "cd website && yarn start",
+    "start": "node init && cd website && yarn start",
     "test": "lerna run test --stream"
   },
   "devDependencies": {

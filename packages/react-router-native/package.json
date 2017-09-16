@@ -10,7 +10,7 @@
   ],
   "main": "main.js",
   "scripts": {
-    "start": "node node_modules/react-native/local-cli/cli.js start",
+    "start": "node init && node node_modules/react-native/local-cli/cli.js start",
     "clean": "git clean -fdX .",
     "test": "jest"
   },
@@ -38,11 +38,5 @@
     "react": "16.0.0-alpha.6",
     "react-native": "0.44.0",
     "react-test-renderer": "15.5.4"
-  },
-  "jest": {
-    "preset": "react-native",
-    "transformIgnorePatterns": [
-      "node_modules/?!(react-native|native-base)"
-    ]
   }
 }
