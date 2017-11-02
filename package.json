@@ -16,13 +16,13 @@
   "homepage": "https://github.com/ReactTraining/react-router#readme",
   "bugs": "https://github.com/ReactTraining/react-router/issues",
   "scripts": {
-    "build": "npm run build-cjs && npm run build-es",
-    "build-cjs": "rimraf lib && cross-env BABEL_ENV=cjs babel ./modules -d lib --ignore __tests__",
-    "build-es": "rimraf es && cross-env BABEL_ENV=es babel ./modules -d es --ignore __tests__",
-    "build-umd": "cross-env NODE_ENV=development webpack modules/index.js umd/ReactRouter.js",
-    "build-min": "cross-env NODE_ENV=production webpack -p modules/index.js umd/ReactRouter.min.js",
+    "build": "node init && npm run build-cjs && npm run build-es",
+    "build-cjs": "node init && rimraf lib && cross-env BABEL_ENV=cjs babel ./modules -d lib --ignore __tests__",
+    "build-es": "node init && rimraf es && cross-env BABEL_ENV=es babel ./modules -d es --ignore __tests__",
+    "build-umd": "node init && cross-env NODE_ENV=development webpack modules/index.js umd/ReactRouter.js",
+    "build-min": "node init && cross-env NODE_ENV=production webpack -p modules/index.js umd/ReactRouter.min.js",
     "lint": "eslint examples modules scripts tools *.js",
-    "start": "node examples/server.js",
+    "start": "node init && node examples/server.js",
     "test": "npm run lint && npm run test-node && npm run test-browser",
     "test-browser": "cross-env NODE_ENV=test karma start",
     "test-node": "cross-env NODE_ENV=test mocha --compilers js:babel-register tests.node.js"
@@ -42,7 +42,7 @@
     "warning": "^3.0.0"
   },
   "peerDependencies": {
-    "react": "^0.14.0 || ^15.0.0 || ^16.0.0-rc"
+    "react": "^0.14.0 || ^15.0.0 || ^16.0.0"
   },
   "devDependencies": {
     "babel-cli": "^6.11.4",
