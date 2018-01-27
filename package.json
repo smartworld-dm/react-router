@@ -3,10 +3,10 @@
   "name": "react-router-packages",
   "scripts": {
     "postinstall": "node ./scripts/postinstall.js",
-    "build": "node ./scripts/build.js",
+    "build": "node init && node ./scripts/build.js",
     "clean": "lerna run clean",
     "precommit": "pretty-quick --staged",
-    "start": "cd website && npm start",
+    "start": "node init && cd website && npm start",
     "test": "lerna run test --stream"
   },
   "devDependencies": {
